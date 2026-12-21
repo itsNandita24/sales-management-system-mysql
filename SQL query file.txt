@@ -1,0 +1,391 @@
+Q1. Display salespeople whose names start from A to G. Use BETWEEN only.
+
+mysql> SELECT *
+    -> FROM salespeople
+    -> WHERE sname BETWEEN 'A' AND 'G';
++------+----------------+-----------+---------+---------+--------+
+| snum | sname          | city      | comm    | country | rating |
++------+----------------+-----------+---------+---------+--------+
+|  101 | Amit Kumar     | Bengaluru |  902.45 | India   |    150 |
+|  104 | Bill Gates     | London    | 1823.78 | UK      |    300 |
+|  109 | Abhishek Kumar | Mumbai    | 2552.48 | India   |    150 |
+|  112 | Anjali Verma   | Bengaluru | 1056.12 | India   |    150 |
+|  113 | Akash Jain     | Mumbai    | 2272.04 | India   |    150 |
+|  115 | Aakash Sharma  | Jaipur    | 1565.48 | India   |    150 |
+|  116 | Ananya Roy     | Kolkata   | 1579.06 | India   |    150 |
+|  117 | Divya Iyer     | Chennai   | 1587.87 | India   |    150 |
+|  125 | Anushka Sharma | Bengaluru | 2164.12 | India   |    150 |
+|  132 | Anjali Nair    | NULL      |  726.47 | NULL    |    150 |
+|  138 | Arjun Singh    | Paris     | 1473.08 | France  |    150 |
++------+----------------+-----------+---------+---------+--------+
+11 rows in set (0.10 sec)
+
+Q2. Display the number of salespeople in each city.
+
+mysql> SELECT city, COUNT(*) AS Total_Salespeople
+    -> FROM salespeople
+    -> GROUP BY city;
++---------------+-------------------+
+| city          | Total_Salespeople |
++---------------+-------------------+
+| Bengaluru     |                 7 |
+| new york      |                 3 |
+| Mumbai        |                 7 |
+| London        |                 4 |
+| Delhi         |                 5 |
+| Paries        |                 1 |
+| Chicago       |                 1 |
+| Jaipur        |                 1 |
+| Kolkata       |                 1 |
+| Chennai       |                 1 |
+| Chandigarh    |                 1 |
+| Pune          |                 2 |
+| Dehradun      |                 1 |
+| Mangalore     |                 1 |
+| Manchester    |                 2 |
+| Alaska        |                 2 |
+| NULL          |                 2 |
+| Uttar Pradesh |                 1 |
+| Paris         |                 1 |
++---------------+-------------------+
+19 rows in set (0.02 sec)
+
+Q3. Display salespeople living in London, Manchester or New York.
+
+mysql> SELECT *
+    -> FROM salespeople
+    -> WHERE city IN ('London', 'Manchester', 'New York');
++-------+--------------+------------+---------+---------+--------+
+| snum  | sname        | city       | comm    | country | rating |
++-------+--------------+------------+---------+---------+--------+
+|   102 | Raj Kappor   | new york   | 3036.36 | USA     |    150 |
+|   104 | Bill Gates   | London     | 1823.78 | UK      |    300 |
+|   107 | James Bond   | London     | 2556.68 | UK      |    300 |
+|   127 | Rohit Sharma | Manchester |    NULL | UK      |    150 |
+|   128 | NULL         | New York   |    NULL | USA     |    150 |
+|   131 | Varun Kapoor | London     |    NULL | UK      |    300 |
+|   142 | Michael      | Manchester | 4200.00 | UK      |    150 |
+|   143 | William      | New York   | 2000.00 | USA     |    150 |
+| 10067 | james        | london     |  240.00 | u.k.    |    300 |
++-------+--------------+------------+---------+---------+--------+
+9 rows in set (0.00 sec)
+
+Q4. Display cities having more than 2 salespeople and their total count.
+
+mysql> SELECT city, COUNT(*) AS Total_Salespeople
+    -> FROM salespeople
+    -> GROUP BY city
+    -> HAVING COUNT(*) > 2;
++-----------+-------------------+
+| city      | Total_Salespeople |
++-----------+-------------------+
+| Bengaluru |                 7 |
+| new york  |                 3 |
+| Mumbai    |                 7 |
+| London    |                 4 |
+| Delhi     |                 5 |
++-----------+-------------------+
+5 rows in set (0.00 sec)
+
+Q5. Display customer number, customer name in uppercase and city in lowercase for the given cities.
+
+SELECT cnum,
+       UPPER(cname) AS Customer_Name,
+       LOWER(city) AS City
+FROM customers
+WHERE city IN ('London', 'Hyderabad', 'Bengaluru', 'Chennai');
+
+Q6. Display the number of orders for each customer using only the orders table.
+
+mysql> SELECT cnum, COUNT(*) AS Total_Orders
+    -> FROM orders
+    -> GROUP BY cnum;
++------+--------------+
+| cnum | Total_Orders |
++------+--------------+
+| 2001 |            2 |
+| 2002 |            2 |
+| 2003 |            2 |
+| 2004 |            2 |
+| 2005 |            2 |
+| 2006 |            2 |
+| 2007 |            1 |
+| 2008 |            1 |
+| 2009 |            2 |
+| 2010 |            2 |
+| 2011 |            1 |
+| 2012 |            1 |
++------+--------------+
+12 rows in set (0.00 sec)
+
+Q7. Display the number of customers for each salesperson in descending order.
+
+mysql> SELECT snum, COUNT(*) AS Total_Customers
+    -> FROM customers
+    -> GROUP BY snum
+    -> ORDER BY Total_Customers DESC;
++------+-----------------+
+| snum | Total_Customers |
++------+-----------------+
+|  101 |               4 |
+|  102 |               4 |
+|  103 |               3 |
+|  104 |               2 |
+|  100 |               2 |
+|  105 |               1 |
+|  106 |               1 |
+|  107 |               1 |
+|  108 |               1 |
++------+-----------------+
+9 rows in set (0.01 sec)
+
+Q8. Display the number of orders, highest amount, lowest amount and average amount for every salesperson. Sort by customer number ascending.
+
+mysql> SELECT snum,
+    ->        cnum,
+    ->        COUNT(*) AS Total_Orders,
+    ->        MAX(amount) AS Highest_Amount,
+    ->        MIN(amount) AS Lowest_Amount,
+    ->        AVG(amount) AS Average_Amount
+    -> FROM orders
+    -> GROUP BY snum, cnum
+    -> ORDER BY cnum ASC;
++------+------+--------------+----------------+---------------+----------------+
+| snum | cnum | Total_Orders | Highest_Amount | Lowest_Amount | Average_Amount |
++------+------+--------------+----------------+---------------+----------------+
+|  101 | 2001 |            2 |       28000.00 |       5000.00 |   16500.000000 |
+|  102 | 2002 |            2 |       15000.00 |       7500.00 |   11250.000000 |
+|  103 | 2003 |            2 |       60000.00 |       9000.00 |   34500.000000 |
+|  104 | 2004 |            2 |       33000.00 |       3000.00 |   18000.000000 |
+|  105 | 2005 |            2 |       55000.00 |      47000.00 |   51000.000000 |
+|  106 | 2006 |            2 |       22000.00 |      19000.00 |   20500.000000 |
+|  107 | 2007 |            1 |       37500.00 |      37500.00 |   37500.000000 |
+|  108 | 2008 |            1 |       12500.00 |      12500.00 |   12500.000000 |
+|  101 | 2009 |            2 |       50000.00 |      41000.00 |   45500.000000 |
+|  102 | 2010 |            2 |       27500.00 |      26000.00 |   26750.000000 |
+|  104 | 2011 |            1 |       32000.00 |      32000.00 |   32000.000000 |
+|  103 | 2012 |            1 |       45000.00 |      45000.00 |   45000.000000 |
++------+------+--------------+----------------+---------------+----------------+
+12 rows in set (0.01 sec)
+
+Q9. Display customers whose city starts with L or M.
+
+mysql> SELECT *
+    -> FROM customers
+    -> WHERE city LIKE 'L%'
+    -> OR city LIKE 'M%';
++------+--------------+--------+------+
+| cnum | cname        | city   | snum |
++------+--------------+--------+------+
+| 2002 | Meena Shah   | Mumbai |  102 |
+| 2010 | Vivek Singh  | Mumbai |  102 |
+| 2013 | Rahul Sharma | London |  100 |
++------+--------------+--------+------+
+3 rows in set (0.01 sec)
+
+Q10. Display all salesperson details, with salesperson name in uppercase and city in lowercase.
+
+mysql> SELECT snum,
+    ->        UPPER(sname) AS sname,
+    ->        LOWER(city) AS city,
+    ->        comm,
+    ->        rating
+    -> FROM salespeople;
++-------+-----------------+---------------+----------+--------+
+| snum  | sname           | city          | comm     | rating |
++-------+-----------------+---------------+----------+--------+
+|   101 | AMIT KUMAR      | bengaluru     |   902.45 |    150 |
+|   102 | RAJ KAPPOR      | new york      |  3036.36 |    150 |
+|   103 | RAM KAPOR       | mumbai        |  2275.25 |    150 |
+|   104 | BILL GATES      | london        |  1823.78 |    300 |
+|   105 | ROHAN KUMAR     | delhi         |  8346.12 |    150 |
+|   106 | RAHUL SHARMA    | paries        |  1765.48 |    150 |
+|   107 | JAMES BOND      | london        |  2556.68 |    300 |
+|   108 | KARAN WAHI      | bengaluru     |  1545.12 |    150 |
+|   109 | ABHISHEK KUMAR  | mumbai        |  2552.48 |    150 |
+|   110 | VIRAT KOHLI     | bengaluru     |  1545.12 |    150 |
+|   111 | MEENA KUMARI    | delhi         |  1800.12 |    150 |
+|   112 | ANJALI VERMA    | bengaluru     |  1056.12 |    150 |
+|   113 | AKASH JAIN      | mumbai        |  2272.04 |    150 |
+|   114 | SANJAY PATEL    | chicago       | 98200.00 |    150 |
+|   115 | AAKASH SHARMA   | jaipur        |  1565.48 |    150 |
+|   116 | ANANYA ROY      | kolkata       |  1579.06 |    150 |
+|   117 | DIVYA IYER      | chennai       |  1587.87 |    150 |
+|   118 | SIMRAN KAUR     | chandigarh    |  1052.98 |    150 |
+|   119 | PALLAVI JOSHI   | pune          |  8496.08 |    150 |
+|   120 | SURESH YADAV    | bengaluru     |   765.90 |    150 |
+|   121 | PRANAV JOSHI    | pune          |  1095.12 |    150 |
+|   122 | KUNAL BHATIA    | delhi         |   759.96 |    150 |
+|   123 | KRITI SHARMA    | dehradun      |  1494.12 |    150 |
+|   124 | ROHIT SHETTY    | mumbai        |  2797.38 |    150 |
+|   125 | ANUSHKA SHARMA  | bengaluru     |  2164.12 |    150 |
+|   126 | KOMAL ARORA     | mangalore     |     NULL |    150 |
+|   127 | ROHIT SHARMA    | manchester    |     NULL |    150 |
+|   128 | NULL            | new york      |     NULL |    150 |
+|   129 | ROBERT          | alaska        |   215.00 |    150 |
+|   130 | NULL            | mumbai        |     NULL |    150 |
+|   131 | VARUN KAPOOR    | london        |     NULL |    300 |
+|   132 | ANJALI NAIR     | NULL          |   726.47 |    150 |
+|   133 | SURYA KUMAR     | bengaluru     |     NULL |    150 |
+|   134 | JASPRIT BUMRAH  | uttar pradesh |     NULL |    150 |
+|   135 | NULL            | delhi         |     NULL |    150 |
+|   136 | ROHIT MALHOTRA  | delhi         |     NULL |    150 |
+|   137 | NEHA GUPTA      | mumbai        |     NULL |    150 |
+|   138 | ARJUN SINGH     | paris         |  1473.08 |    150 |
+|   139 | MEENA JOSHI     | mumbai        |  2507.29 |    150 |
+|   140 | NIKHIL BOSE     | NULL          |  1182.84 |    150 |
+|   141 | SIMRAN RAJ KAUR | alaska        |   220.00 |    150 |
+|   142 | MICHAEL         | manchester    |  4200.00 |    150 |
+|   143 | WILLIAM         | new york      |  2000.00 |    150 |
+| 10067 | JAMES           | london        |   240.00 |    300 |
++-------+-----------------+---------------+----------+--------+
+44 rows in set (0.00 sec)
+
+Q11. Create a view called Mumbai containing customers living in London or Mumbai.
+
+mysql> CREATE VIEW Mumbai AS
+    -> SELECT *
+    -> FROM customers
+    -> WHERE city IN ('London', 'Mumbai');
+Query OK, 0 rows affected (0.08 sec)
+
+Q12. Execute the Mumbai view and check its structure.
+
+mysql> SELECT *
+    -> FROM Mumbai;
++------+--------------+--------+------+
+| cnum | cname        | city   | snum |
++------+--------------+--------+------+
+| 2002 | Meena Shah   | Mumbai |  102 |
+| 2010 | Vivek Singh  | Mumbai |  102 |
+| 2013 | Rahul Sharma | London |  100 |
++------+--------------+--------+------+
+3 rows in set (0.02 sec)
+
+mysql> desc mumbai;
++-------+--------------+------+-----+---------+-------+
+| Field | Type         | Null | Key | Default | Extra |
++-------+--------------+------+-----+---------+-------+
+| cnum  | decimal(5,0) | NO   |     | NULL    |       |
+| cname | char(20)     | YES  |     | NULL    |       |
+| city  | varchar(32)  | YES  |     | NULL    |       |
+| snum  | decimal(5,0) | YES  |     | NULL    |       |
++-------+--------------+------+-----+---------+-------+
+4 rows in set (0.02 sec)
+
+Q13. Using joins, display salespeople who have not brought any business (no orders).
+
+mysql> SELECT s.snum, s.sname, s.city, s.comm
+    -> FROM salespeople s
+    -> LEFT JOIN orders o
+    -> ON s.snum = o.snum
+    -> WHERE o.snum IS NULL;
++-------+-----------------+---------------+----------+
+| snum  | sname           | city          | comm     |
++-------+-----------------+---------------+----------+
+|   109 | Abhishek Kumar  | Mumbai        |  2552.48 |
+|   110 | Virat Kohli     | Bengaluru     |  1545.12 |
+|   111 | Meena Kumari    | Delhi         |  1800.12 |
+|   112 | Anjali Verma    | Bengaluru     |  1056.12 |
+|   113 | Akash Jain      | Mumbai        |  2272.04 |
+|   114 | Sanjay Patel    | Chicago       | 98200.00 |
+|   115 | Aakash Sharma   | Jaipur        |  1565.48 |
+|   116 | Ananya Roy      | Kolkata       |  1579.06 |
+|   117 | Divya Iyer      | Chennai       |  1587.87 |
+|   118 | Simran Kaur     | Chandigarh    |  1052.98 |
+|   119 | Pallavi Joshi   | Pune          |  8496.08 |
+|   120 | Suresh Yadav    | Bengaluru     |   765.90 |
+|   121 | Pranav Joshi    | Pune          |  1095.12 |
+|   122 | Kunal Bhatia    | Delhi         |   759.96 |
+|   123 | Kriti Sharma    | Dehradun      |  1494.12 |
+|   124 | Rohit Shetty    | Mumbai        |  2797.38 |
+|   125 | Anushka Sharma  | Bengaluru     |  2164.12 |
+|   126 | Komal Arora     | Mangalore     |     NULL |
+|   127 | Rohit Sharma    | Manchester    |     NULL |
+|   128 | NULL            | New York      |     NULL |
+|   129 | Robert          | Alaska        |   215.00 |
+|   130 | NULL            | Mumbai        |     NULL |
+|   131 | Varun Kapoor    | London        |     NULL |
+|   132 | Anjali Nair     | NULL          |   726.47 |
+|   133 | Surya Kumar     | Bengaluru     |     NULL |
+|   134 | jasprit Bumrah  | Uttar Pradesh |     NULL |
+|   135 | NULL            | Delhi         |     NULL |
+|   136 | Rohit Malhotra  | Delhi         |     NULL |
+|   137 | Neha Gupta      | Mumbai        |     NULL |
+|   138 | Arjun Singh     | Paris         |  1473.08 |
+|   139 | Meena Joshi     | Mumbai        |  2507.29 |
+|   140 | Nikhil Bose     | NULL          |  1182.84 |
+|   141 | Simran Raj Kaur | Alaska        |   220.00 |
+|   142 | Michael         | Manchester    |  4200.00 |
+|   143 | William         | New York      |  2000.00 |
+| 10067 | james           | london        |   240.00 |
++-------+-----------------+---------------+----------+
+36 rows in set (0.01 sec)
+
+Q14. Display customer number, customer name, salesperson number and salesperson name where the customer and salesperson live in different cities. Use joins.
+
+mysql> SELECT c.cnum,
+    ->        c.cname,
+    ->        s.snum,
+    ->        s.sname
+    -> FROM customers c
+    -> INNER JOIN salespeople s
+    -> ON c.snum = s.snum
+    -> WHERE c.city <> s.city;
++------+-------------+------+--------------+
+| cnum | cname       | snum | sname        |
++------+-------------+------+--------------+
+| 2002 | Meena Shah  |  102 | Raj Kappor   |
+| 2003 | Kiran Rao   |  103 | Ram Kapor    |
+| 2004 | Sanjay Das  |  104 | Bill Gates   |
+| 2006 | Manoj Kumar |  106 | Rahul Sharma |
+| 2007 | Divya Nair  |  107 | James Bond   |
+| 2008 | Aakash Roy  |  108 | Karan Wahi   |
+| 2010 | Vivek Singh |  102 | Raj Kappor   |
+| 2011 | Priya Das   |  104 | Bill Gates   |
+| 2012 | Rahul Mehta |  103 | Ram Kapor    |
+| 2014 | Priya Singh |  101 | Amit Kumar   |
+| 2015 | Amit Kumar  |  102 | Raj Kappor   |
+| 2016 | Sneha Das   |  103 | Ram Kapor    |
+| 2018 | David Lee   |  101 | Amit Kumar   |
+| 2019 | Sarah Kim   |  102 | Raj Kappor   |
++------+-------------+------+--------------+
+14 rows in set (0.00 sec)
+
+Q15. Using a subquery, display order details for orders placed on 14 April 2018.
+
+mysql> SELECT *
+    -> FROM orders
+    -> WHERE onum IN
+    -> (
+    ->     SELECT onum
+    ->     FROM orders
+    ->     WHERE odate = '2018-04-14'
+    -> );
+Empty set (0.01 sec)
+
+Q16. Using joins, display all customers who placed orders.
+
+mysql> SELECT DISTINCT c.*
+    -> FROM customers c
+    -> INNER JOIN orders o
+    -> ON c.cnum = o.cnum;
++------+-------------+-----------+------+
+| cnum | cname       | city      | snum |
++------+-------------+-----------+------+
+| 2001 | Arjun Verma | Bengaluru |  101 |
+| 2002 | Meena Shah  | Mumbai    |  102 |
+| 2003 | Kiran Rao   | Hyderabad |  103 |
+| 2004 | Sanjay Das  | Pune      |  104 |
+| 2005 | Ritika Jain | Delhi     |  105 |
+| 2006 | Manoj Kumar | Chennai   |  106 |
+| 2007 | Divya Nair  | Kochi     |  107 |
+| 2008 | Aakash Roy  | Kolkata   |  108 |
+| 2009 | Nisha Patel | Bengaluru |  101 |
+| 2010 | Vivek Singh | Mumbai    |  102 |
+| 2011 | Priya Das   | Delhi     |  104 |
+| 2012 | Rahul Mehta | Hyderabad |  103 |
++------+-------------+-----------+------+
+12 rows in set (0.00 sec)
+
+

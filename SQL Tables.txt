@@ -1,0 +1,141 @@
+mysql> desc salespeople;
++---------+---------------+------+-----+---------+-------+
+| Field   | Type          | Null | Key | Default | Extra |
++---------+---------------+------+-----+---------+-------+
+| snum    | decimal(5,0)  | NO   | PRI | NULL    |       |
+| sname   | char(20)      | YES  |     | NULL    |       |
+| city    | varchar(25)   | YES  |     | NULL    |       |
+| comm    | decimal(18,2) | YES  |     | NULL    |       |
+| country | varchar(30)   | YES  |     | NULL    |       |
+| rating  | decimal(3,0)  | YES  |     | NULL    |       |
++---------+---------------+------+-----+---------+-------+
+6 rows in set (0.01 sec)
+
+
+
+mysql> select * from salespeople;
++-------+-----------------+---------------+----------+---------+--------+
+| snum  | sname           | city          | comm     | country | rating |
++-------+-----------------+---------------+----------+---------+--------+
+|   101 | Amit Kumar      | Bengaluru     |   902.45 | India   |    150 |
+|   102 | Raj Kappor      | new york      |  3036.36 | USA     |    150 |
+|   103 | Ram Kapor       | Mumbai        |  2275.25 | India   |    150 |
+|   104 | Bill Gates      | London        |  1823.78 | UK      |    300 |
+|   105 | Rohan Kumar     | Delhi         |  8346.12 | India   |    150 |
+|   106 | Rahul Sharma    | Paries        |  1765.48 | France  |    150 |
+|   107 | James Bond      | London        |  2556.68 | UK      |    300 |
+|   108 | Karan Wahi      | Bengaluru     |  1545.12 | India   |    150 |
+|   109 | Abhishek Kumar  | Mumbai        |  2552.48 | India   |    150 |
+|   110 | Virat Kohli     | Bengaluru     |  1545.12 | India   |    150 |
+|   111 | Meena Kumari    | Delhi         |  1800.12 | India   |    150 |
+|   112 | Anjali Verma    | Bengaluru     |  1056.12 | India   |    150 |
+|   113 | Akash Jain      | Mumbai        |  2272.04 | India   |    150 |
+|   114 | Sanjay Patel    | Chicago       | 98200.00 | USA     |    150 |
+|   115 | Aakash Sharma   | Jaipur        |  1565.48 | India   |    150 |
+|   116 | Ananya Roy      | Kolkata       |  1579.06 | India   |    150 |
+|   117 | Divya Iyer      | Chennai       |  1587.87 | India   |    150 |
+|   118 | Simran Kaur     | Chandigarh    |  1052.98 | India   |    150 |
+|   119 | Pallavi Joshi   | Pune          |  8496.08 | India   |    150 |
+|   120 | Suresh Yadav    | Bengaluru     |   765.90 | India   |    150 |
+|   121 | Pranav Joshi    | Pune          |  1095.12 | India   |    150 |
+|   122 | Kunal Bhatia    | Delhi         |   759.96 | India   |    150 |
+|   123 | Kriti Sharma    | Dehradun      |  1494.12 | India   |    150 |
+|   124 | Rohit Shetty    | Mumbai        |  2797.38 | India   |    150 |
+|   125 | Anushka Sharma  | Bengaluru     |  2164.12 | India   |    150 |
+|   126 | Komal Arora     | Mangalore     |     NULL | India   |    150 |
+|   127 | Rohit Sharma    | Manchester    |     NULL | UK      |    150 |
+|   128 | NULL            | New York      |     NULL | USA     |    150 |
+|   129 | Robert          | Alaska        |   215.00 | USA     |    150 |
+|   130 | NULL            | Mumbai        |     NULL | NULL    |    150 |
+|   131 | Varun Kapoor    | London        |     NULL | UK      |    300 |
+|   132 | Anjali Nair     | NULL          |   726.47 | NULL    |    150 |
+|   133 | Surya Kumar     | Bengaluru     |     NULL | NULL    |    150 |
+|   134 | jasprit Bumrah  | Uttar Pradesh |     NULL | NULL    |    150 |
+|   135 | NULL            | Delhi         |     NULL | NULL    |    150 |
+|   136 | Rohit Malhotra  | Delhi         |     NULL | India   |    150 |
+|   137 | Neha Gupta      | Mumbai        |     NULL | NULL    |    150 |
+|   138 | Arjun Singh     | Paris         |  1473.08 | France  |    150 |
+|   139 | Meena Joshi     | Mumbai        |  2507.29 | India   |    150 |
+|   140 | Nikhil Bose     | NULL          |  1182.84 | India   |    150 |
+|   141 | Simran Raj Kaur | Alaska        |   220.00 | USA     |    150 |
+|   142 | Michael         | Manchester    |  4200.00 | UK      |    150 |
+|   143 | William         | New York      |  2000.00 | USA     |    150 |
+| 10067 | james           | london        |   240.00 | u.k.    |    300 |
++-------+-----------------+---------------+----------+---------+--------+
+44 rows in set (0.00 sec)
+
+mysql> desc customers;
++-------+--------------+------+-----+---------+-------+
+| Field | Type         | Null | Key | Default | Extra |
++-------+--------------+------+-----+---------+-------+
+| cnum  | decimal(5,0) | NO   | PRI | NULL    |       |
+| cname | char(20)     | YES  |     | NULL    |       |
+| city  | varchar(32)  | YES  |     | NULL    |       |
+| snum  | decimal(5,0) | YES  |     | NULL    |       |
++-------+--------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+mysql> select * from customers;
++------+--------------+--------------+------+
+| cnum | cname        | city         | snum |
++------+--------------+--------------+------+
+| 2001 | Arjun Verma  | Bengaluru    |  101 |
+| 2002 | Meena Shah   | Mumbai       |  102 |
+| 2003 | Kiran Rao    | Hyderabad    |  103 |
+| 2004 | Sanjay Das   | Pune         |  104 |
+| 2005 | Ritika Jain  | Delhi        |  105 |
+| 2006 | Manoj Kumar  | Chennai      |  106 |
+| 2007 | Divya Nair   | Kochi        |  107 |
+| 2008 | Aakash Roy   | Kolkata      |  108 |
+| 2009 | Nisha Patel  | Bengaluru    |  101 |
+| 2010 | Vivek Singh  | Mumbai       |  102 |
+| 2011 | Priya Das    | Delhi        |  104 |
+| 2012 | Rahul Mehta  | Hyderabad    |  103 |
+| 2013 | Rahul Sharma | London       |  100 |
+| 2014 | Priya Singh  | New York     |  101 |
+| 2015 | Amit Kumar   | Chicago      |  102 |
+| 2016 | Sneha Das    | Punjab       |  103 |
+| 2017 | John Smith   | Tokyo        |  100 |
+| 2018 | David Lee    | Johannesburg |  101 |
+| 2019 | Sarah Kim    | Seoul        |  102 |
++------+--------------+--------------+------+
+19 rows in set (0.00 sec)
+
+mysql> desc orders;
++--------+---------------+------+-----+---------+-------+
+| Field  | Type          | Null | Key | Default | Extra |
++--------+---------------+------+-----+---------+-------+
+| onum   | decimal(5,0)  | NO   | PRI | NULL    |       |
+| odate  | date          | YES  |     | NULL    |       |
+| amount | decimal(10,2) | YES  |     | NULL    |       |
+| cnum   | decimal(5,0)  | YES  |     | NULL    |       |
+| snum   | decimal(5,0)  | YES  |     | NULL    |       |
++--------+---------------+------+-----+---------+-------+
+5 rows in set (0.01 sec)
+
+mysql> select * from orders;
++------+------------+----------+------+------+
+| onum | odate      | amount   | cnum | snum |
++------+------------+----------+------+------+
+| 3001 | 2025-01-05 |  5000.00 | 2001 |  101 |
+| 3002 | 2025-01-08 |  7500.00 | 2002 |  102 |
+| 3003 | 2025-01-12 |  9000.00 | 2003 |  103 |
+| 3004 | 2025-01-15 |  3000.00 | 2004 |  104 |
+| 3005 | 2025-01-20 | 55000.00 | 2005 |  105 |
+| 3006 | 2025-02-02 | 22000.00 | 2006 |  106 |
+| 3007 | 2025-02-05 | 37500.00 | 2007 |  107 |
+| 3008 | 2025-02-10 | 12500.00 | 2008 |  108 |
+| 3009 | 2025-02-15 | 50000.00 | 2009 |  101 |
+| 3010 | 2025-02-18 | 27500.00 | 2010 |  102 |
+| 3011 | 2025-02-22 | 32000.00 | 2011 |  104 |
+| 3012 | 2025-03-01 | 45000.00 | 2012 |  103 |
+| 3013 | 2025-03-05 | 28000.00 | 2001 |  101 |
+| 3014 | 2025-03-08 | 15000.00 | 2002 |  102 |
+| 3015 | 2025-03-12 | 60000.00 | 2003 |  103 |
+| 3016 | 2025-03-15 | 33000.00 | 2004 |  104 |
+| 3017 | 2025-03-20 | 47000.00 | 2005 |  105 |
+| 3018 | 2025-03-22 | 19000.00 | 2006 |  106 |
+| 3019 | 2025-03-25 | 41000.00 | 2009 |  101 |
+| 3020 | 2025-03-28 | 26000.00 | 2010 |  102 |
++------+------------+----------+------+------+
+20 rows in set (0.00 sec)
